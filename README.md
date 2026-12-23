@@ -33,4 +33,4 @@ The circuit is an ALU and register datapath prototype, not a complete stored-pro
 
 ## Attribution
 
-Course project by Rui Xiao, with guided design and debugging support and AI-assisted documentation.
+Course project developed by Rui Xiao, with guidance during the design and debugging process and AI-assisted technical documentation
