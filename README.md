@@ -1,29 +1,36 @@
-# 8-bit CPU Datapath and ALU
+# 8-bit CPU Datapath and ALU Design
 
-**Rui Xiao | Logisim-evolution 5.1.0 | 2026**
+Rui Xiao · Logisim-evolution 5.1.0 · 2026
 
-A coursework-based technical case study in digital logic and computer architecture. This project explored how a small arithmetic logic unit (ALU), registers, and control logic cooperate to execute basic operations on 8-bit operands.
+A digital logic and computer architecture project exploring an 8-bit arithmetic logic unit, clocked registers, instruction selection and controlled write-back.
 
-## Technical topics
+## Circuit implementation
 
-- Binary arithmetic and fixed-width overflow behavior
-- Combinational arithmetic and logical circuits
-- Multiplexers and operation selection
-- Clocked registers, data movement, and controlled write-back
-- Instruction encoding and the distinction between an instruction-set design and its hardware implementation
+- Nine implemented ALU operation modules
+- Two 8-bit operand registers and an operation-selected datapath
+- Opcode-controlled multiplexing and register write-enable logic
+- A 16-opcode instruction-set specification, including seven design-only instructions
 
-## Project scope
+## Open the design
 
-The submitted Logisim design contains nine implemented ALU operation modules and a register-based datapath with control logic. The accompanying instruction-set design also describes additional operations and branch concepts that were not implemented in the circuit.
+1. Install [Logisim-evolution](https://github.com/logisim-evolution/logisim-evolution).
+2. Download [CPU_Design.circ](CPU_Design.circ) and open it in Logisim-evolution 5.1.0.
+3. Inspect the main circuit and ALU subcircuits. Use the component inputs and clock to test register updates and operation selection.
+4. Refer to the [design report](CPU_Design_Report.docx) for the architecture, test cases, and documented results.
 
-Testing covered arithmetic boundary conditions, selected integrated logic operations, and cases in which register writes should be suppressed. The project documentation distinguishes observed circuit behavior from instruction-level reasoning.
+## Selected test observations
 
-## Limitations and next steps
+The design report records arithmetic boundary tests, selected ALU operations, register updates, and write-back protection. It differentiates combinational outputs from clocked register state. For example, 8-bit addition wraps modulo 256, and comparison is intended not to overwrite the operand registers.
 
-This prototype is not a complete stored-program processor: the program counter, instruction memory, and branch execution hardware were not implemented. Completing those components and adding an independent regression test suite would be natural next steps for a separate learning project.
+## Implementation boundary
 
-## Attribution and availability
+The circuit is an ALU and register datapath prototype, not a complete stored-program CPU. The program counter, instruction memory, and branch execution hardware are not implemented. Branches and additional operations are represented at the instruction-set design level; instruction-level traces are not end-to-end hardware execution tests.
 
-This portfolio summary describes completed coursework in computer architecture. The project involved guided design and debugging assistance, including AI assistance; this summary was prepared with AI assistance from the project records. It is not a claim of wholly unaided development.
+## Files
 
-To respect course-sharing and intellectual-property rules, the course prompt, submitted circuit, opcode table, assignment solutions, screenshots of the complete design, and report are not distributed here.
+- [CPU_Design.circ](CPU_Design.circ) — original Logisim circuit
+- [CPU_Design_Report.docx](CPU_Design_Report.docx) — original design and verification report
+
+## Attribution
+
+Course project by Rui Xiao, with guided design and debugging support and AI-assisted documentation.
